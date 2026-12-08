@@ -1,0 +1,14 @@
+<?php
+namespace App\Http\Middleware;
+use Closure;
+use Illuminate\Http\Request;
+
+class RoleMiddleware
+{
+    public function handle(Request $request, Closure $next, string $role)
+    {
+        $u = $request->user();
+        abort_unless($u && $u->is_active && $u->hasRole($role), 403);
+        return $next($request);
+    }
+}

@@ -1,0 +1,3 @@
+<html><head><meta charset="utf-8"><title>Présences</title></head><body style="font-family:Arial,sans-serif;font-size:13px"><button onclick="print()" class="no-print">Imprimer / Enregistrer en PDF</button><style>@media print{.no-print{display:none}}</style><h2>{{ $event->title }}</h2><p>{{ $event->start_date->format('d/m/Y') }} — {{ $event->venue->name }}</p>
+<table width="100%" border="1" cellspacing="0" cellpadding="5"><tr><th>Nom</th><th>E-mail</th><th>Présence</th></tr>
+@foreach($regs as $r)<tr><td>{{ $r->user->name }}</td><td>{{ $r->user->email }}</td><td>{{ optional($r->attendance)->status ?? '—' }}</td></tr>@endforeach</table></body></html>

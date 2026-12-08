@@ -1,0 +1,7 @@
+@extends('layouts.panel')
+@php($p=auth()->user()->hasRole('admin')?'admin':'organizer')
+@section('content')<div style="display:flex;justify-content:space-between;align-items:center"><h1>Inscriptions</h1><a class="btn alt" href="{{ route($p.'.registrations.export') }}">Exporter en CSV</a></div>
+<form class="search"><input name="q" value="{{ request('q') }}" placeholder="Nom du participant"><select name="status" style="width:auto"><option value="">Tous statuts</option>@foreach(['pending','validated','refused','cancelled'] as $s)<option @selected(request('status')==$s)>{{ $s }}</option>@endforeach</select><button class="btn ghost">Filtrer</button></form>
+<div class="scroll"><table><tr><th>Participant</th><th>E-mail</th><th>Événement</th><th>Date</th><th>Statut</th><th></th></tr>
+@foreach($regs as $r)<tr><td>{{ $r->user->name }}</td><td>{{ $r->user->email }}</td><td>{{ $r->event->title }}</td><td>{{ $r->registration_date }}</td><td><span class="tag {{ $r->status }}">{{ $r->status }}</span></td>
+<td style="white-space:nowrap">@if($r->status==='pending')@foreach(['validate'=>'Valider','refuse'=>'Refuser'] as $a=>$l)<form method="POST" style="display:inline" action="{{ route($p.'.registrations.decide',[$r,$a]) }}">@csrf @method('PATCH')<button class="btn sm {{ $a=='refuse'?'danger':'' }}">{{ $l }}</button></form> @endforeach @endif</td></tr>@endforeach</table></div>{{ $regs->links() }}@endsection
